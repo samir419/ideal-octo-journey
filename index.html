@@ -1,0 +1,356 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image:url('assets/N.png');
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .row{
+            display: flex;
+            flex-direction: row;
+        }
+        .column{
+            display: flex;
+            flex-direction: column;
+        }
+        .center{
+            align-items: center;
+            justify-content: center;
+        }
+        .wrappable{
+            flex-wrap: wrap;
+        }
+        .full{
+            width: 100%;
+        }
+        .half{
+            width: 50%;
+        }
+        .quarter{
+            width: 25%;
+        }
+        button{
+            padding: 10px 5px;
+            background-color: rgb(34, 40, 192);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            min-width: 100px;
+            max-width: 200px;
+            max-height:50px ;
+        }
+        .tab-switcher{
+            overflow-x: scroll;
+            gap: 5px;
+        }
+        .gap{
+            gap: 10px;
+        }
+        .chat-room{
+            display: flex;
+            flex-direction: column;
+            height: 70vh;
+            width: 100%;
+            max-width: 720px;
+            background-color: darkblue;
+            border: rgb(223, 69, 69);
+            overflow-y: scroll;
+        }
+        .room{
+            height: 80vh;
+            width: 100%;
+            max-width: 720px;
+            background-color: darkblue;
+            overflow-y: scroll;
+        }
+        .frame{
+            background-color: rgb(111, 111, 241);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .frame>.frame{
+            background-color: rgb(57, 57, 186);
+        }
+        .light-bg{
+            background-color: rgb(205, 205, 255);
+            color: darkblue;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .hidden{
+            display: none;
+        }
+        .margin{
+            margin: 20px;
+        }
+        select{
+            padding: 10px;
+            background-color: rgb(45, 45, 114);
+            color: white;
+        }
+        .tab-switcher::-webkit-scrollbar {
+            display: none;           /* Chrome, Safari, Edge */
+        }
+    </style>
+</head>
+<body class="gap">
+    <div class="row tab-switcher frame">
+        <button class="switch" onclick="display('play',this)">play</button>
+        <button class="switch" onclick="display('chat',this)">chat</button>
+        <button class="switch" onclick="display('notifs',this)">notifications</button>
+        <button class="switch" onclick="display('users',this)">users</button>
+        <button class="switch" onclick="display('profile',this)">profile</button>
+        <button class="switch" onclick="display('private-chat',this)">private chat</button>
+        <button class="switch">settings</button>
+    </div>
+    <!-- =============================================================== PLAY =============================================================== -->
+    <div class="tab column center full" id="play">
+        <div class="column center frame gap margin" style="flex: 1;">
+            <label for="">select format</label>
+            <select name="" id="">
+                <option value="standard">standard</option>
+                <option value="team">team</option>
+                <option value="blitz">blitz</option>
+            </select>
+            <label for="">opponent</label>
+            <select name="" id="">
+                <option value="play against bot">play against bot</option>
+                <option value="play against player"> play against player</option>
+            </select>
+            <button onclick="document.getElementById('select-movesets').style.display='flex'">select moveset</button>
+            <div id="select-movesets" class="column full hidden gap">
+                <div class="row wrappable light-bg">
+                    <p class="full">set 1</p>
+                    <div class="frame">move1</div>
+                    <div class="frame">move2</div>
+                    <div class="frame">move3</div>
+                    <div class="frame">move4</div>
+                    <button>select</button>
+                </div>
+                <div class="row wrappable light-bg">
+                    <p class="full">set 2</p>
+                    <div class="frame">move1</div>
+                    <div class="frame">move2</div>
+                    <div class="frame">move3</div>
+                    <div class="frame">move4</div>
+                    <button>select</button>
+                </div>
+                <button>random</button>
+            </div>
+            <button style="width: 300px;height: 250px;">play</button>
+        </div>
+    </div>
+    <!-- =============================================================== CHAT =============================================================== -->
+    <div class="tab center column full" id="chat">
+        <div class="row tab-switcher frame">
+            <button class="switch-r" onclick="open_chat_room('room1')">room 1</button>
+            <button class="switch-r" onclick="open_chat_room('room2')">room 2</button>
+        </div>
+        <div id="the-chat-room" class="chat-room">
+            <p>no messages here</p>
+        </div>
+        <div class="row">
+            <input type="text" id="public-message-input">
+            <button onclick="send_public_message()">send</button>
+        </div>
+    </div>
+    <!-- =============================================================== NOTIFICATIONS =============================================================== -->
+    <div class="tab center column" id="notifs">
+        <div id="notif-list" class="room"></div>
+    </div>
+    <!-- =============================================================== USERS =============================================================== -->
+    <div class="tab center column" id="users">
+        <div id="user-list" class="room gap"></div>
+    </div>
+    <!-- =============================================================== PROFILE =============================================================== -->
+    <div class="tab column full center" id="profile">
+        <div class="row full center frame margin">
+            <div class="quarter center column">
+                <img id="user-pfp" alt="" style="border-radius: 100px;width: 150px;height: 150px;">
+            </div>
+            <div class="half column">
+                <div id="user-name"></div>
+                <button>login</button>
+                <button>signup</button>
+            </div>
+            <div class="quarter column">
+                <label for="">change name</label>
+                <input type="text" name="" id="user-name-input" placeholder="new user name">
+                <label for="">change picture</label>
+                <input type="text" id="pfp-name-input" placeholder="image url">
+                <button onclick="update_user()">submit</button>
+            </div>
+        </div>
+    </div>
+    <!-- =============================================================== USER =============================================================== -->
+    <div class="tab column full center" id="user">
+        <div class="row full center frame margin">
+            <div class="quarter center column">
+                <img id="u-pfp" alt="" style="border-radius: 100px;width: 150px;height: 150px;">
+            </div>
+            <div class="half column">
+                <div id="u-name"></div>
+                <div class="row center full">
+                    <div class="column">
+                        <button onclick="document.getElementById('challenge-user-form').style.display='flex'">challenge</button>
+                        <div id="challenge-user-form" class="hidden column">
+                            <label for="">select format</label>
+                            <select name="" id="">
+                                <option value="">standard</option>
+                                <option value="">team match</option>
+                            </select>
+                            <button onclick="challenge(user.name,viewed_user.name)">GO</button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="create_new_chat(viewed_user.socket)">chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- =============================================================== PRIVATE CHAT =============================================================== -->
+    <div class="tab center column full" id="private-chat">
+        <div class="row tab-switcher">
+            <button class="switch-r" onclick="open_tab('chat-list',this,'.ct','.switch-r')">chats</button>
+            <button class="switch-r" onclick="open_tab('private-chat-room',this,'.ct','.switch-r')">chat rom</button>
+        </div>
+        <div class="ct full column room" id="chat-list">no chats</div>
+        <div class="ct column full center" id="private-chat-room">
+            <div id="private-messages" class="chat-room">no messages</div>
+            <div class="row">
+                <input type="text" id="p-input-message">
+                <button onclick="send_private_message()">send</button>
+            </div>
+        </div>
+       
+    </div>
+    <script src="users.js"></script>
+    <script src="navigation.js"></script>
+    <script src="chat.js"></script>
+    <script src="http://localhost:8000/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io("http://localhost:8000");
+        let user_list=[]
+        let user = {id:0,name:'guest',socket:''}
+        let chat_rooms=[
+            {name:'room1',users:[],messages:[]},
+            {name:'room2',users:[],messages:[]}
+        ]
+        let private_chats=[]
+        let current_chat_room
+        let viewed_user
+        let current_private_chat_index
+        socket.on('register',(data)=>{
+            user=data
+            console.log(JSON.stringify(user))
+            set_user(user)
+        })
+        socket.on('get users', (data) => {
+           console.log(data)
+           user_list=data
+           update_users()
+        });
+       
+        socket.on('public chat message',(data)=>{
+            for(let i = 0;i<chat_rooms.length;i++){
+                if(chat_rooms[i].name==data.room){
+                    chat_rooms[i].messages.push(data.text)
+                    if(current_chat_room==chat_rooms[i].name){
+                        open_chat_room(chat_rooms[i].name)
+                    }
+                }
+            }
+
+        })
+        socket.on('private message',(data)=>{
+            console.log('chat received'+data)
+            document.getElementById('p-input-message').value=''
+            let newChat
+            let mSender
+            let mReceiver
+            //get receiver
+            for(let i =0;i<user_list.length;i++){
+                if(user_list[i].socket==data.receiver){
+                    mReceiver=user_list[i]
+                }
+            }
+            //get sender and check if new chat already exists
+            for(let i =0;i<user_list.length;i++){
+                if(user_list[i].socket==data.sender){
+                    mSender=user_list[i]
+                    for(let j=0;j<user_chats.length;j++){
+                        if(user_chats[j].chat==user_list[i].name){
+                            newChat=user_chats[j]
+                        }
+                    }
+                }
+            }
+            //if new chat doesnt exist, create new
+            if(!newChat){
+                newChat = {chat:mSender.name,messages:[]}
+                user_chats.push(newChat)
+            }
+            //add new messages and update chat
+            newChat.messages.push(data.text)
+            for(let i=0;i<user_chats.length;i++){
+                if(user_chats[i].chat==newChat.chat){
+                    user_chats[i]=newChat
+                }
+            }
+            //if chat isnt already opened, send notification
+            if(current_chat==newChat)return
+            let elem = document.createElement('p')
+            elem.textContent=`you received a message from ${mSender.name}`
+            notify(elem)
+        })
+        socket.on('private chat message',(data)=>{
+            let newChat={
+                id:private_chats.length,
+                key:data.key,
+                users:[data.sender,data.receiver],
+                messages:[]
+            }
+            newChat.messages.push(data.text)
+            for(let i=0;i<private_chats.length;i++){
+                if(private_chats[i].key==newChat.key){
+                    private_chats[i].messages.push(data.text)
+                    let elem = document.createElement('p')
+                    elem.textContent=`you have new message`
+                    notify(elem)
+                    update_private_chats()
+                    if(private_chats[i].id==current_private_chat_index){
+                        open_private_chat_room(private_chats[i].id)
+                    }
+                    return
+                }
+            }
+            private_chats.push(newChat)
+            let elem = document.createElement('p')
+            elem.textContent=`you have new message`
+            notify(elem)
+            update_private_chats()
+            if(newChat.id==current_private_chat_index){
+                open_private_chat_room(newChat.id)
+            }
+        })
+
+        function challenge(ch1,ch2){
+            let challenger = user_list.findIndex(u => u.name === ch1);
+            let opponent = user_list.findIndex(u => u.name === ch2);
+            let elem = document.createElement('p')
+            elem.textContent=`${user_list[challenger].name} challenged ${user_list[opponent].name}`
+            notify(elem)
+        }
+        function notify(elem){
+            document.getElementById('notif-list').appendChild(elem)
+        }
+        
+        display('play')
+        open_chat_room('room1')
+    </script>
+</body>
+</html>
